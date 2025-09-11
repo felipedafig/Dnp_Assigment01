@@ -16,8 +16,8 @@ public class UserInMemoryRepository : IUserRepository
     }
     public Task<User> AddAsync(User User)
     {
-        User.UserId = Users.Any()
-        ? Users.Max(p => p.UserId) + 1
+        User.Id = Users.Any()
+        ? Users.Max(p => p.Id) + 1
         : 1;
         Users.Add(User);
         return Task.FromResult(User);
@@ -30,7 +30,7 @@ public class UserInMemoryRepository : IUserRepository
 
     public Task DeleteAsync(int id)
     {
-        User? UserToRemove = Users.SingleOrDefault(p => p.UserId == id);
+        User? UserToRemove = Users.SingleOrDefault(p => p.Id == id);
         if (UserToRemove is null)
         {
             throw new InvalidOperationException(
@@ -50,7 +50,7 @@ public class UserInMemoryRepository : IUserRepository
 
     public Task<User> GetSingleAsync(int id)
     {
-        User? User = Users.SingleOrDefault(p => p.UserId == id);
+        User? User = Users.SingleOrDefault(p => p.Id == id);
         if (User is null)
         {
             throw new InvalidOperationException(
@@ -62,11 +62,11 @@ public class UserInMemoryRepository : IUserRepository
 
     public Task UpdateAsync(User User)
     {
-        User? existingUser = Users.SingleOrDefault(p => p.UserId == User.UserId);
+        User? existingUser = Users.SingleOrDefault(p => p.Id == User.Id);
         if (existingUser is null)
         {
             throw new InvalidOperationException(
-                    $"User with ID '{User.UserId}' not found");
+                    $"User with ID '{User.Id}' not found");
         }
 
         Users.Remove(existingUser);
