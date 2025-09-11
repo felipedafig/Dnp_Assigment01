@@ -6,14 +6,14 @@ namespace InMemoryRepositories;
 
 public class CommentInMemoryRepository : ICommentsRepository
 {
-    private List<Comments> Comments;
+    private List<Comment> Comments;
     public CommentInMemoryRepository()
     {
-        Comments comments = new(001, "I want...", 001);
+        Comment comment = new(001, "I want...", 001);
 
-        AddAsync(comments);
+        AddAsync(comment);
     }
-    public Task<Comments> AddAsync(Comments Comment)
+    public Task<Comment> AddAsync(Comment Comment)
     {
         Comment.Id = Comments.Any()
         ? Comments.Max(p => p.Id) + 1
@@ -29,7 +29,7 @@ public class CommentInMemoryRepository : ICommentsRepository
 
     public Task DeleteAsync(int id)
     {
-        Comments? CommentToRemove = Comments.SingleOrDefault(p => p.Id == id);
+        Comment? CommentToRemove = Comments.SingleOrDefault(p => p.Id == id);
         if (CommentToRemove is null)
         {
             throw new InvalidOperationException(
@@ -41,15 +41,15 @@ public class CommentInMemoryRepository : ICommentsRepository
     }
 
 
-    public IQueryable<Comments> GetManyAsync()
+    public IQueryable<Comment> GetManyAsync()
     {
         return Comments.AsQueryable();
     }
 
 
-    public Task<Comments> GetSingleAsync(int id)
+    public Task<Comment> GetSingleAsync(int id)
     {
-        Comments? Comment = Comments.SingleOrDefault(p => p.Id == id);
+        Comment? Comment = Comments.SingleOrDefault(p => p.Id == id);
         if (Comment is null)
         {
             throw new InvalidOperationException(
@@ -59,9 +59,9 @@ public class CommentInMemoryRepository : ICommentsRepository
     }
 
 
-    public Task UpdateAsync(Comments Comment)
+    public Task UpdateAsync(Comment Comment)
     {
-        Comments? existingComment = Comments.SingleOrDefault(p => p.Id == Comment.Id);
+        Comment? existingComment = Comments.SingleOrDefault(p => p.Id == Comment.Id);
         if (existingComment is null)
         {
             throw new InvalidOperationException(
